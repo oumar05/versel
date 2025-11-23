@@ -46,45 +46,45 @@ export default function App() {
 
   // Effets chaotiques visuels (sans changement de couleurs)
   useEffect(() => {
-    if (missedClicks >= 3 && missedClicks < 8) {
-      // Phase 1 : Glitch léger occasionnel
+    if (missedClicks >= 1 && missedClicks < 4) {
+      // Phase 1 : Glitch léger occasionnel (commence dès le 1er clic raté)
       const timer = setInterval(() => {
         setShowGlitch(true)
         setTimeout(() => setShowGlitch(false), 200)
-      }, 3000)
+      }, 2500)
       return () => clearInterval(timer)
       
-    } else if (missedClicks >= 8 && missedClicks < 15) {
-      // Phase 2 : Tremblements d'écran
+    } else if (missedClicks >= 4 && missedClicks < 8) {
+      // Phase 2 : Tremblements d'écran (commence plus tôt)
       const timer = setInterval(() => {
         setIsShaking(true)
         setTimeout(() => setIsShaking(false), 300)
         
         // Glitch plus fréquent
-        if (Math.random() < 0.4) {
+        if (Math.random() < 0.5) {
           setShowGlitch(true)
           setTimeout(() => setShowGlitch(false), 150)
         }
-      }, 2000)
+      }, 1800)
       return () => clearInterval(timer)
       
-    } else if (missedClicks >= 15 && missedClicks < 25) {
-      // Phase 3 : Effets visuels intenses
+    } else if (missedClicks >= 8 && missedClicks < 15) {
+      // Phase 3 : Effets visuels intenses (commence plus tôt)
       const timer = setInterval(() => {
         setIsShaking(true)
         setShowGlitch(true)
         
         // Inversion d'écran aléatoire (mais garde les couleurs normales)
-        if (Math.random() < 0.3) {
+        if (Math.random() < 0.4) {
           setIsInverted(true)
-          setTimeout(() => setIsInverted(false), 800)
+          setTimeout(() => setIsInverted(false), 600)
         }
         
         setTimeout(() => {
           setIsShaking(false)
           setShowGlitch(false)
-        }, 400)
-      }, 1200)
+        }, 300)
+      }, 1000)
       
       // Sons chaotiques
       if (soundManager.current && soundEnabled) {
@@ -100,23 +100,23 @@ export default function App() {
       }
       return () => clearInterval(timer)
       
-    } else if (missedClicks >= 25) {
-      // Phase 4 : CHAOS VISUEL TOTAL
+    } else if (missedClicks >= 15) {
+      // Phase 4 : CHAOS VISUEL TOTAL (commence beaucoup plus tôt)
       const timer = setInterval(() => {
         // Effets visuels extrêmes constants
         setIsShaking(true)
         setShowGlitch(true)
         
         // Inversion fréquente
-        if (Math.random() < 0.6) {
+        if (Math.random() < 0.7) {
           setIsInverted(prev => !prev)
         }
         
         setTimeout(() => {
           setIsShaking(false)
           setShowGlitch(false)
-        }, 150)
-      }, 600)
+        }, 120)
+      }, 500)
       
       // Sons de crash constants
       if (soundManager.current && soundEnabled) {
@@ -201,7 +201,7 @@ export default function App() {
         ]
         addMockingNotification(provokeMessages[Math.floor(Math.random() * provokeMessages.length)])
       }
-    }, 600 + Math.random() * 300) 
+    }, 500 + Math.random() * 200) 
     
     const handleResize = () => {
       const cookieSize = getCookieSize()
@@ -226,7 +226,7 @@ export default function App() {
   // Les boutons bougent selon les clics ratés !
   useEffect(() => {
     let interval
-    if (missedClicks >= 10) {
+    if (missedClicks >= 6) {
       interval = setInterval(() => {
         const maxX = 300
         const maxY = 100
@@ -346,11 +346,11 @@ export default function App() {
   // Message dynamique
   function getCurrentMessage() {
     if (missedClicks === 0) return "🎯 Essaie d'attraper le cookie qui bouge ! 😈"
-    if (missedClicks < 5) return "😂 Raté ! Je bouge trop vite pour toi ! Continue d'essayer !"
-    if (missedClicks < 10) return "🔥 Tu chauffes ! Mais je suis insaisissable ! ⚡"
-    if (missedClicks < 15) return "💪 Impressionnant ! Tu ne lâches pas ! Vise bien !"
-    if (missedClicks < 20) return "🎯 DERNIERS EFFORTS ! Tu peux y arriver !"
-    return "🏆 TU ES CHAMPION DE LA PERSISTANCE ! Continue ! 🎉"
+    if (missedClicks < 2) return "😂 Raté ! L'écran commence à bugger ! Continue !"
+    if (missedClicks < 4) return "🔥 Ça glitch ! Le chaos commence ! ⚡"
+    if (missedClicks < 8) return "💪 Ça tremble ! L'écran devient fou ! 🌪️"
+    if (missedClicks < 15) return "🎯 CHAOS TOTAL ! L'écran s'inverse ! 😵‍💫"
+    return "🏆 MAÎTRE DU CHAOS ! Tu résistes à tout ! 🎉"
   }
 
   // Affichage conditionnel : jeu principal, page de victoire, ou puzzle
@@ -455,7 +455,7 @@ export default function App() {
         )}
 
         {/* Overlay de chaos total */}
-        {missedClicks >= 20 && (
+        {missedClicks >= 12 && (
           <div className="chaos-overlay">
             <div className="chaos-text">🌪️ CHAOS VISUEL ! 🌪️</div>
             <div className="static"></div>
