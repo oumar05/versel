@@ -198,9 +198,8 @@ export default function App() {
         ]
         addMockingNotification(provokeMessages[Math.floor(Math.random() * provokeMessages.length)])
       }
-    }, 400 + Math.random() * 300) // Timing plus vif (400-700ms)
+    }, 600 + Math.random() * 300) 
     
-    // Gestionnaire de redimensionnement pour garder le cookie dans l'écran
     const handleResize = () => {
       const cookieSize = getCookieSize()
       const margin = 20
@@ -318,7 +317,7 @@ export default function App() {
             <p>Clics ratés : ${missedClicks}</p>
             <p>Peu de personnes arrivent à ce niveau de patience et de dextérité !</p>
             <button class="button" onclick="window.close()">🔄 Rejouer</button>
-            <button class="button" onclick="window.open()">suivant</button>
+            <button class="button" onclick="window.open('https://github.com/oumar05/cookie-cauchemar/tree/branch_Nane1', '_blank')">➡️ Suivant</button>
           </body>
           </html>
         `
