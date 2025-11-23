@@ -1,0 +1,69 @@
+/* Reset CSS global pour Cookie Cauchemar */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  
+  /* Désactive la sélection de texte par défaut */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  
+  /* Améliore le rendu des polices */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden; /* Évite les barres de défilement */
+  background: #fef7ed;
+}
+
+#root {
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Améliore les performances des animations */
+* {
+  will-change: auto;
+}
+
+.cookie, .app {
+  will-change: transform, filter;
+}
+
+/* Désactive le zoom sur mobile lors du double-tap */
+button, .cookie {
+  touch-action: manipulation;
+}
+
+/* Styles pour l'accessibilité */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Curseur personnalisé en mode chaos */
+.app.chaos * {
+  cursor: none !important;
+}
+
+/* Force le curseur normal pour les boutons même en chaos */
+.controls button {
+  cursor: pointer !important;
+}
