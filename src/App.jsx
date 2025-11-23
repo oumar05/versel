@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import SoundManager from './sounds/SoundManager'
+import CookiePuzzle from './CookiePuzzle'
 
 export default function App() {
   const [clicks, setClicks] = useState(0)
@@ -14,6 +15,8 @@ export default function App() {
   const [cookieSize, setCookieSize] = useState(1)
   const [buttonClickAttempts, setButtonClickAttempts] = useState(0)
   const [missedClicks, setMissedClicks] = useState(0) // Compteur des clics ratés
+  const [showPuzzle, setShowPuzzle] = useState(false) // État pour afficher le puzzle
+  const [showVictory, setShowVictory] = useState(false) // État pour afficher la page de victoire
   const cookieRef = useRef(null)
   const soundManager = useRef(null)
 
@@ -259,73 +262,15 @@ export default function App() {
     setClicks(prev => prev + 1)
     addMockingNotification("🎉 INCROYABLE ! Tu as réussi à m'attraper !")
       
-      // Son de victoire
-      if (soundManager.current && soundEnabled) {
-        soundManager.current.playClickSound()
-      }
-      
-      // Redirection DIRECTE vers la page de félicitations
-      setTimeout(() => {
-        const felicitationsHTML = `
-          <!DOCTYPE html>
-          <html lang="fr">
-          <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>🎉 FÉLICITATIONS ! 🎉</title>
-            <style>
-              body { 
-                background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24);
-                background-size: 400% 400%;
-                animation: gradient 3s ease infinite;
-                font-family: Arial, sans-serif;
-                text-align: center;
-                padding: 50px;
-                color: white;
-              }
-              @keyframes gradient {
-                0% { background-position: 0% 50%; }
-                50% { background-position: 100% 50%; }
-                100% { background-position: 0% 50%; }
-              }
-              h1 { font-size: 4rem; margin-bottom: 2rem; text-shadow: 3px 3px 6px rgba(0,0,0,0.5); }
-              p { font-size: 1.5rem; margin: 1rem 0; }
-              .emoji { font-size: 8rem; animation: bounce 1s infinite; }
-              @keyframes bounce {
-                0%, 100% { transform: translateY(0); }
-                50% { transform: translateY(-20px); }
-              }
-              .button {
-                background: #2ecc71;
-                color: white;
-                border: none;
-                padding: 15px 30px;
-                font-size: 1.2rem;
-                border-radius: 25px;
-                cursor: pointer;
-                margin: 20px;
-                transition: all 0.3s ease;
-              }
-              .button:hover { transform: scale(1.1); background: #27ae60; }
-            </style>
-          </head>
-          <body>
-            <div class="emoji">🏆</div>
-            <h1>🎉 FÉLICITATIONS ! 🎉</h1>
-            <p>Tu as réussi à attraper le Cookie Diabolique !</p>
-            <p>🍪 Tu es officiellement un Maître Chasseur de Cookies ! 🍪</p>
-            <p>Clics ratés : ${missedClicks}</p>
-            <p>Peu de personnes arrivent à ce niveau de patience et de dextérité !</p>
-            <button class="button" onclick="window.close()">🔄 Rejouer</button>
-            <button class="button" onclick="window.open('https://github.com/oumar05/cookie-cauchemar/tree/branch_Nane1', '_blank')">➡️ Suivant</button>
-          </body>
-          </html>
-        `
-        const blob = new Blob([felicitationsHTML], { type: 'text/html' })
-        const url = URL.createObjectURL(blob)
-        window.open(url, '_blank')
-      }, 800)
-      
+    // Son de victoire
+    if (soundManager.current && soundEnabled) {
+      soundManager.current.playClickSound()
+    }
+    
+    // Affichage direct de la page de victoire
+    setTimeout(() => {
+      setShowVictory(true)
+    }, 800)
   }
 
   function toggleSound() {
@@ -347,6 +292,17 @@ export default function App() {
     setNotifications([])
     setIsInverted(false)
     setCookieSize(1)
+    setShowVictory(false)
+    setShowPuzzle(false)
+  }
+
+  function handlePuzzleClick() {
+    setShowPuzzle(true)
+  }
+
+  function handleBackFromPuzzle() {
+    setShowPuzzle(false)
+    setShowVictory(true) // Retour à la page de victoire
   }
 
   function handleUpgrade() {
@@ -395,6 +351,56 @@ export default function App() {
     if (missedClicks < 15) return "💪 Impressionnant ! Tu ne lâches pas ! Vise bien !"
     if (missedClicks < 20) return "🎯 DERNIERS EFFORTS ! Tu peux y arriver !"
     return "🏆 TU ES CHAMPION DE LA PERSISTANCE ! Continue ! 🎉"
+  }
+
+  // Affichage conditionnel : jeu principal, page de victoire, ou puzzle
+  if (showPuzzle) {
+    return <CookiePuzzle onBack={handleBackFromPuzzle} />
+  }
+
+  if (showVictory) {
+    console.log('Affichage de la page de victoire')
+    return (
+      <div className="victory-page">
+        <div className="victory-container">
+          <div className="victory-emoji">🏆</div>
+          <h1 className="victory-title">🎉 FÉLICITATIONS ! 🎉</h1>
+          <p className="victory-text">Tu as réussi à attraper le Cookie  !</p>
+          <p className="victory-stats">Clics ratés : {missedClicks}</p>
+          <p className="victory-text">Veux tu reessayer ou bien tenter un autre défi !</p>
+          <div className="victory-buttons">
+            <button 
+              className="victory-button" 
+              onClick={() => {
+                console.log('Bouton Rejouer cliqué')
+                resetGame()
+              }}
+              style={{
+                display: 'block',
+                visibility: 'visible',
+                opacity: 1
+              }}
+            >
+              🔄 Reessayer
+            </button>
+            <button 
+              className="victory-button puzzle-button" 
+              onClick={() => {
+                console.log('Bouton Puzzle cliqué')
+                handlePuzzleClick()
+              }}
+              style={{
+                display: 'block',
+                visibility: 'visible',
+                opacity: 1
+              }}
+            >
+              🧩 Puzzle Cookie
+            </button>
+          </div>
+        </div>
+      </div>
+    )
   }
 
   return (
